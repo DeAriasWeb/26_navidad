@@ -118,9 +118,9 @@ window.EVENTS = {
       thanksSign: 'Con cariño, Jhojan'
     },
 
-    music: {
-      src: 'assets/audio/musica.mp3',
-      autoplayOnOpen: true,
+   music: {
+      src: '',
+      autoplayOnOpen: false,
       volume: 0.55
     },
 

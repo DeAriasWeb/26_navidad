@@ -41,7 +41,7 @@ window.EVENTS = {
       quoteBg: 'Paz',
       quoteKicker: 'Un mensaje para ti',
       quote: 'Que esta Navidad llene tu casa de luz, tu corazón de paz y tu mesa de las personas que más quieres.',
-      quoteSign: 'Tu nombre',
+      quoteSign: 'De: Jhojan',
 
       countdownKicker: 'Falta muy poco',
       countdownTitle: 'La magia ya viene en camino',
@@ -115,7 +115,7 @@ window.EVENTS = {
       thanksKicker: 'Feliz Navidad',
       thanksTitle: 'Gracias por ser parte de mi año',
       thanksText: 'Cuídate mucho. Que Dios te bendiga, y que el 2027 te abrace con todo lo bueno.',
-      thanksSign: 'Con cariño, tu nombre'
+      thanksSign: 'Con cariño, Jhojan'
     },
 
     music: {

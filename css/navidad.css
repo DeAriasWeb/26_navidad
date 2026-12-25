@@ -1,0 +1,75 @@
+/* ==========================================================================
+   NAVIDAD · nieve, trineo de Papá Noel, muñecos y luces
+   ========================================================================== */
+.snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 120; }
+
+/* Luces */
+.lights { position: fixed; z-index: 44; left: 0; right: 0; top: 0; height: 30px; pointer-events: none; display: flex; justify-content: space-around; padding: 0 4px; opacity: 0; transition: opacity 1.4s ease 1.2s; }
+body:not(.is-locked) .lights { opacity: 1; }
+.lights::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 2px; background: #0d3a2c; box-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.lights i { position: relative; width: 9px; height: 13px; margin-top: 4px; border-radius: 50% 50% 55% 55%; background: var(--c); box-shadow: 0 0 10px 2px var(--c); animation: twinkle 2.4s ease-in-out infinite; animation-delay: var(--d); }
+.lights i::before { content: ""; position: absolute; left: 2px; top: -4px; width: 5px; height: 5px; background: #0d3a2c; border-radius: 1px; }
+@keyframes twinkle { 0%, 100% { opacity: 1; filter: brightness(1.15); } 50% { opacity: .35; filter: brightness(.7); } }
+
+/* Trineo */
+.sleigh { position: fixed; z-index: 45; left: 0; top: 11vh; width: 100%; height: 0; pointer-events: none; opacity: 0; }
+body:not(.is-locked) .sleigh { opacity: 1; }
+.sleigh__bob { position: absolute; left: 0; top: 0; width: clamp(190px, 52vw, 320px); animation: fly 26s linear 3s infinite backwards; transform: translateX(-120%); }
+.sleigh__bob svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); animation: sway 3.2s ease-in-out infinite; }
+.sleigh__trail { position: absolute; right: 99%; top: 44%; width: 160px; height: 5px; background: linear-gradient(270deg, rgba(255,236,170,.9), transparent); filter: blur(2px); border-radius: 4px; }
+@keyframes fly { 0% { transform: translate3d(-120%, 0, 0); } 42% { transform: translate3d(calc(100vw + 20%), -40px, 0); } 100% { transform: translate3d(calc(100vw + 20%), -40px, 0); } }
+@keyframes sway { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-10px) rotate(1.5deg); } }
+
+/* Muñecos de nieve */
+.snowman { position: absolute; display: block; pointer-events: none; filter: drop-shadow(0 10px 12px rgba(0,0,0,.25)); }
+.snowman--quote { width: clamp(70px, 20vw, 110px); height: calc(clamp(70px, 20vw, 110px) * 1.58); right: 4%; bottom: 14px; z-index: 3; transform-origin: 50% 100%; animation: wob 5s ease-in-out infinite; }
+.snowman--l, .snowman--r { bottom: 12px; width: clamp(64px, 19vw, 100px); height: calc(clamp(64px, 19vw, 100px) * 1.58); z-index: 1; transform-origin: 50% 100%; animation: wob 5.5s ease-in-out infinite; }
+.snowman--l { left: 5%; } .snowman--r { right: 5%; animation-delay: -2.4s; transform: scaleX(-1); animation-name: wobr; }
+@keyframes wob { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes wobr { 0%, 100% { transform: scaleX(-1) rotate(-3deg); } 50% { transform: scaleX(-1) rotate(3deg); } }
+.quote { padding-bottom: clamp(150px, 26vh, 220px); }
+.thanks__inner { z-index: 2; }
+
+/* Postal final */
+.place__star { font-size: 34px; color: var(--gold-light); filter: drop-shadow(0 0 10px rgba(243,213,138,.8)); animation: twinkle 3s ease-in-out infinite; }
+.place__shade { background: linear-gradient(180deg, rgba(5,26,20,.55), rgba(5,26,20,.35) 30%, rgba(40,6,10,.82)); }
+.hero__shade { background: radial-gradient(85% 60% at 50% 42%, rgba(11,42,34,.3), rgba(5,26,20,.9)), linear-gradient(rgba(11,42,34,.35), rgba(11,42,34,.35)); }
+.countdown__shade { background: linear-gradient(rgba(5,26,20,.72), rgba(5,26,20,.88)); }
+.hero__name { font-size: clamp(64px, 21vw, 118px); }
+.hero__xv { font-size: clamp(40px, 12vw, 62px); }
+/* Portada: escena de rama nevada con bolas rojas y luces */
+.hero { align-items: flex-end; background: #0f3b78; padding-top: 0; }
+.hero__bg { inset: 0; } .hero__bg svg { display: block; width: 100%; height: 100%; }
+.hero__shade { background: linear-gradient(180deg, transparent 22%, rgba(5,20,50,.35) 55%, rgba(5,20,50,.6)); }
+.hero__shade::after { display: none; }
+.hero__sparkle { opacity: .5; }
+.hero__ring { width: min(52vw, 205px); margin-bottom: 0; }
+.hero__name { font-size: clamp(54px, 16.5vw, 92px); line-height: .98; }
+.hero__name-in { display: block; }
+.hero__content { gap: 14px; }
+.hero__ring::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; border: 1px solid rgba(243,213,138,.55); background: radial-gradient(circle, rgba(6,26,64,.55), rgba(6,26,64,.2)); box-shadow: 0 0 40px rgba(243,213,138,.18) inset; }
+.hero__xv { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); font-size: clamp(40px, 13vw, 58px); }
+.hero__ringtext { animation-duration: 60s; }
+.swingO { animation: swingO 4.6s ease-in-out infinite alternate; }
+@keyframes swingO { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+.bulb { animation: bulbOn 1.8s steps(1, end) infinite; }
+@keyframes bulbOn { 0%, 44% { opacity: 1; } 45%, 62% { opacity: .08; } 63%, 78% { opacity: 1; } 79%, 90% { opacity: .15; } 91%, 100% { opacity: 1; } }
+/* Frase: postal con sello */
+.oval { aspect-ratio: 4 / 5; transform: rotate(3deg); }
+.oval__ph { border-radius: 4px; border: 10px solid #fffefd; box-shadow: 0 30px 50px -22px rgba(11,42,34,.6); }
+.oval__ring { border: 1px dashed var(--gold); border-radius: 4px; inset: -16px 16px 16px -16px; }
+.oval::after { content: "★"; position: absolute; right: -8px; top: -12px; width: 46px; height: 54px; display: grid; place-items: center; background: #fffefd; color: var(--seal); font-size: 20px; border: 2px dotted #c0222d; transform: rotate(6deg); z-index: 3; box-shadow: 0 4px 8px rgba(0,0,0,.2); }
+.seal__ini { color: #5a3a00; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+.seal__ring { border-color: rgba(120,80,0,.5); }
+.field textarea { font-size: 21px; line-height: 1.4; border: 0; border-bottom: 1px solid rgba(11,42,34,.35); outline: 0; }
+.snowman--quote ~ .quote__text { max-width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sleigh__bob { animation: none; transform: translateX(8vw); } .sleigh__bob svg, .snowman, .lights i { animation: none; }
+}
+
+.snow { transition: opacity .8s; } .snow.is-off { opacity: 0; }
+.hero { padding-bottom: calc(var(--sab) + 116px); }
+
+.postal { display: block; width: 100%; height: 100%; }
+.postal__santa { transform-box: fill-box; transform-origin: 50% 100%; animation: wob 4.5s ease-in-out infinite; }
